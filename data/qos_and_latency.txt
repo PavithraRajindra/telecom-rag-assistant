@@ -1,0 +1,41 @@
+QoS and Latency in Mobile Networks
+
+Quality of Service (QoS) in cellular networks determines how packets from
+different applications are prioritized and treated as they move through
+the radio access network and core network.
+
+5QI (5G QoS Identifier)
+In 5G, each QoS flow is tagged with a 5QI value, a standardized integer
+that maps to a set of characteristics: resource type (guaranteed bit rate
+or non-guaranteed bit rate), priority level, packet delay budget, and
+acceptable packet error rate. For example, conversational voice traffic is
+mapped to a 5QI value with a low packet delay budget (around 100
+milliseconds) and a moderate error rate tolerance, while a URLLC use case
+such as factory automation is mapped to a 5QI value with an extremely low
+packet delay budget (often under 1-10 milliseconds) and a very low
+tolerable error rate.
+
+Latency Budget Breakdown
+End-to-end latency in a mobile network is the sum of several components:
+- Radio interface latency: time for the UE to access the channel and
+  transmit/receive over the air, including scheduling delay.
+- RAN processing latency: time spent in the gNB/eNodeB protocol stack
+  (PDCP, RLC, MAC, PHY processing).
+- Transport/backhaul latency: time to travel from the RAN to the core
+  network, dependent on physical distance and network topology.
+- Core network / application server latency: time for the UPF, and any
+  application logic beyond it, to process the packet.
+
+Reducing latency for URLLC use cases typically involves shortening the
+transmission time interval (mini-slots instead of full slots), deploying
+Multi-access Edge Computing (MEC) so the UPF and application logic sit
+physically closer to the cell site, and prioritizing scheduling for
+latency-sensitive QoS flows over best-effort traffic.
+
+Throughput vs. Latency Trade-offs
+Techniques that maximize throughput, such as larger transport blocks and
+aggressive HARQ retransmission scheduling, can conflict with low-latency
+goals, which favor smaller, more frequent transmissions and fewer
+retransmission attempts. Network engineers tune scheduler parameters per
+slice or per QoS flow to balance these competing goals depending on the
+use case being served.

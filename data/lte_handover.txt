@@ -1,0 +1,50 @@
+LTE Handover Procedures
+
+A handover is the process of transferring an active call or data session from
+one cell (source eNodeB) to another (target eNodeB) as a user equipment (UE)
+moves through the network, without interrupting the session.
+
+Measurement and Triggering
+The UE continuously measures the signal quality (RSRP and RSRQ) of its
+serving cell and neighboring cells, as configured by the network. When a
+neighboring cell's signal becomes sufficiently stronger than the serving
+cell's signal for a defined time-to-trigger period, the UE sends a
+Measurement Report to the serving eNodeB. Common triggering conditions are
+referred to as Event A3 (neighbor becomes an offset better than serving) and
+Event A4/A5 (absolute thresholds).
+
+X2-Based Handover
+When the source and target eNodeBs have a direct X2 interface between them,
+the handover is handled directly:
+1. The serving eNodeB decides to hand over based on the measurement report
+   and sends a Handover Request to the target eNodeB over X2.
+2. The target eNodeB admits the UE (if resources are available) and responds
+   with a Handover Request Acknowledge, including a new RRC configuration.
+3. The source eNodeB sends this configuration to the UE via an
+   RRCConnectionReconfiguration message with mobilityControlInfo.
+4. The UE synchronizes with the target cell and completes a Random Access
+   procedure, then confirms with an RRCConnectionReconfigurationComplete
+   message.
+5. Data forwarding: the source eNodeB forwards any buffered downlink packets
+   to the target eNodeB during the transition to minimize packet loss.
+6. The target eNodeB signals the Mobility Management Entity (MME) to switch
+   the S1 bearer path so that downlink data now flows directly to the target
+   cell, and the source eNodeB's resources are released.
+
+S1-Based Handover
+If there is no X2 interface between the source and target eNodeBs (for
+example, across different vendor islands or regions), the handover is
+coordinated through the core network via the S1 interface and the MME acts
+as an intermediary, relaying the Handover Required / Handover Request
+messages between the two eNodeBs. This path has higher signaling latency
+than X2-based handover because it involves an extra hop through the core.
+
+Handover Failure and Recovery
+A handover can fail if the UE cannot successfully access the target cell
+(for example, due to a Random Access failure or radio link failure during
+the transition). In that case, the UE attempts to re-establish its RRC
+connection, preferably on the target cell or, failing that, on any suitable
+cell it can detect. Frequent handover failures in a given area typically
+indicate a coverage gap, mistuned neighbor relations, or overly aggressive
+handover trigger thresholds, and are a common root cause investigated during
+drive-test based network optimization.

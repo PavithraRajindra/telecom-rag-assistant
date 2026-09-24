@@ -1,0 +1,42 @@
+Network Slicing
+
+Network slicing is a 5G capability that lets an operator run multiple
+logically independent, isolated virtual networks on top of one shared
+physical infrastructure. Each slice can be tuned with different
+performance characteristics — bandwidth, latency, reliability, and
+security posture — to suit a specific use case, without those slices
+interfering with one another.
+
+Standard Slice Types (as categorized by 3GPP)
+- eMBB (Enhanced Mobile Broadband): optimized for high data throughput,
+  used for typical consumer use cases like video streaming.
+- URLLC (Ultra-Reliable Low-Latency Communication): optimized for very low
+  latency and very high reliability, used for use cases such as industrial
+  automation, remote surgery, or autonomous vehicle coordination.
+- mMTC (Massive Machine-Type Communication): optimized for connecting a
+  very large number of low-power, low-throughput devices, such as IoT
+  sensor networks.
+
+How a Slice Is Identified
+A UE requests a specific slice using Single Network Slice Selection
+Assistance Information (S-NSSAI), which is made up of a Slice/Service Type
+(SST) — a standardized value indicating eMBB, URLLC, or mMTC — and an
+optional Slice Differentiator (SD) that allows an operator to define
+multiple slices of the same type, for example separate URLLC slices for two
+different enterprise customers.
+
+How Slicing Is Implemented
+Because 5G core network functions (AMF, SMF, UPF, etc.) are virtualized,
+an operator can instantiate a dedicated or partially dedicated chain of
+network functions per slice. The AMF typically supports multiple slices
+and routes a UE's traffic to the SMF/UPF instances associated with the
+slice it requested. Radio resources can also be partitioned at the RAN
+level so that a URLLC slice, for instance, is guaranteed scheduling
+priority over an eMBB slice sharing the same cell.
+
+Business Relevance
+Network slicing is one of the main technical enablers behind 5G's promise
+of new enterprise revenue streams for telecom operators — for example,
+selling a guaranteed-latency private slice to a factory for robotics
+control, separately from the best-effort consumer broadband slice running
+on the same towers.
