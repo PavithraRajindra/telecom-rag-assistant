@@ -1,0 +1,50 @@
+[
+  {
+    "question": "What triggers an X2-based handover between two eNodeBs?",
+    "expected_keywords": ["measurement report", "A3", "signal", "eNodeB"]
+  },
+  {
+    "question": "What is the difference between X2-based and S1-based handover?",
+    "expected_keywords": ["X2", "S1", "MME", "latency"]
+  },
+  {
+    "question": "What does the AMF do in a 5G core network?",
+    "expected_keywords": ["registration", "mobility", "connection"]
+  },
+  {
+    "question": "What is the role of the UPF in 5G?",
+    "expected_keywords": ["user plane", "packets", "forward"]
+  },
+  {
+    "question": "What is the difference between 5G NSA and SA deployment?",
+    "expected_keywords": ["non-standalone", "standalone", "core"]
+  },
+  {
+    "question": "What are the three standard 5G network slice types?",
+    "expected_keywords": ["eMBB", "URLLC", "mMTC"]
+  },
+  {
+    "question": "What is S-NSSAI used for?",
+    "expected_keywords": ["slice", "SST", "SD"]
+  },
+  {
+    "question": "What is a 5QI value and what does it represent?",
+    "expected_keywords": ["QoS", "delay budget", "priority"]
+  },
+  {
+    "question": "Name two techniques used to reduce latency for URLLC use cases.",
+    "expected_keywords": ["mini-slot", "edge", "MEC", "scheduling"]
+  },
+  {
+    "question": "If a cell serves 1500 users at an average throughput of 12 Mbps each, what is the total load in Gbps?",
+    "expected_keywords": ["18"]
+  },
+  {
+    "question": "What was the exact stock price of Reliance Jio on 15 March 2023?",
+    "unanswerable": true
+  },
+  {
+    "question": "Which company manufactures the antennas used in the Eiffel Tower's 5G deployment?",
+    "unanswerable": true
+  }
+]

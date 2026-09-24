@@ -1,0 +1,46 @@
+5G NR Architecture Basics
+
+5G networks separate the Radio Access Network (RAN) from the Core Network
+(5GC), and further split the core into distinct network functions that
+communicate over a service-based architecture (SBA), typically using
+HTTP/2-based APIs rather than the point-to-point interfaces used in earlier
+generations.
+
+Radio Access Network (gNB)
+The base station in 5G is called a gNB (next-generation NodeB). A gNB can be
+split into a Centralized Unit (CU) and one or more Distributed Units (DUs),
+connected over the F1 interface. The CU handles higher-layer protocols
+(RRC, PDCP) while the DU handles lower-layer, latency-sensitive processing
+(RLC, MAC, and part of the physical layer). This split allows operators to
+centralize processing for efficiency while keeping time-critical functions
+close to the antenna.
+
+Core Network Functions
+- AMF (Access and Mobility Management Function): handles UE registration,
+  connection management, and mobility, similar in role to the MME in LTE.
+- SMF (Session Management Function): manages PDU sessions, IP address
+  allocation, and selects the appropriate UPF for a session.
+- UPF (User Plane Function): handles the actual forwarding of user data
+  packets and is where the user plane is anchored; UPFs can be deployed
+  close to the network edge to reduce latency.
+- PCF (Policy Control Function): supplies policy rules for QoS and charging.
+- UDM (Unified Data Management): stores subscriber profile and
+  authentication data.
+- NRF (Network Repository Function): lets network functions discover and
+  register with each other in the service-based architecture.
+
+Deployment Modes
+5G can be deployed as Non-Standalone (NSA), where the 5G radio (gNB)
+anchors on an existing 4G core and eNodeB for control-plane signaling while
+using 5G for the data plane, or as Standalone (SA), where both the RAN and
+the core are fully 5G, including the AMF/SMF/UPF architecture described
+above. SA deployments are required to unlock 5G-native capabilities such as
+network slicing and ultra-reliable low-latency communication (URLLC).
+
+Network Function Virtualization
+Unlike earlier generations where network functions ran on dedicated
+hardware, 5G core network functions are typically deployed as virtualized
+or containerized workloads on general-purpose cloud infrastructure,
+orchestrated with tools such as Kubernetes, which is what enables the rapid
+scaling and per-slice resource allocation that 5G network slicing depends
+on.
