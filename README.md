@@ -5,10 +5,6 @@ networking questions (LTE handover, 5G architecture, network slicing, QoS)
 grounded in a document knowledge base, with source citations, a re-ranking
 step, a calculator tool, and a quantitative evaluation harness.
 
-Built as a portfolio project targeting Generative AI / RAG engineering
-roles — every component below maps to a specific line in a typical GenAI
-job description.
-
 ## Architecture
 
 ```mermaid
@@ -33,9 +29,9 @@ The agent decides **when** to retrieve or calculate rather than following a
 fixed retrieve-then-generate pipeline — this is the "agentic RAG" pattern,
 distinct from a static RAG chain.
 
-## What this project demonstrates
+## Components
 
-| Component | File(s) | Maps to |
+| Component | File(s) | Implementation |
 |---|---|---|
 | Chunking strategy | `src/ingest.py` | Document chunking |
 | Embedding generation | `src/ingest.py` | Local, free, sentence-transformers |
@@ -74,7 +70,7 @@ telecom-rag-assistant/
 ### 1. Clone and create a virtual environment
 
 ```bash
-git clone https://github.com/<your-username>/telecom-rag-assistant.git
+git clone https://github.com/PavithraRajindra/telecom-rag-assistant.git
 cd telecom-rag-assistant
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -155,29 +151,7 @@ Swap the sample files in `data/` for your own `.txt` or `.pdf` documents
 agent are domain-agnostic; only `SYSTEM_PROMPT` in `src/agent.py` mentions
 "telecom networking assistant" and is worth editing to match your new domain.
 
-## Pushing this to GitHub
-
-```bash
-cd telecom-rag-assistant
-git init
-git add .
-git commit -m "Initial commit: agentic RAG assistant"
-git branch -M main
-git remote add origin https://github.com/<your-username>/telecom-rag-assistant.git
-git push -u origin main
-```
-
-`.env` and `vectorstore/` are already in `.gitignore` — your API key and the
-generated index will not be committed. On a fresh clone, anyone (including
-recruiters browsing your repo) can run steps 1–3 to regenerate the index
-locally.
-
-Then, on GitHub: add a repo description, add the topics `rag`
-`langchain` `fastapi` `llm` `gemini` `vector-search`, and paste a couple of
-example `chat.py` transcripts or your `eval/results.json` summary into the
-repo's About/README so a visitor doesn't have to run it to see it works.
-
-## Known limitations (worth stating honestly if asked in an interview)
+## Known limitations
 
 - **Evaluation is keyword-based, not an LLM judge.** It's fast and free,
   but a true faithfulness/relevance score would use a second LLM call (or a
@@ -192,14 +166,6 @@ repo's About/README so a visitor doesn't have to run it to see it works.
   `gemini-3.1-flash-lite` (stable, free-tier, as of late 2026). Check
   [ai.google.dev/gemini-api/docs/models](https://ai.google.dev/gemini-api/docs/models)
   if it stops working — Google deprecates models on a few months' notice.
-
-## Suggested resume bullet
-
-> Built an agentic RAG assistant (Python, LangChain, FastAPI, FAISS) with
-> chunking, embedding generation, retrieval, and cross-encoder re-ranking;
-> gave the agent tool-calling access to retrieval and a calculator; and
-> built an evaluation harness scoring relevance, groundedness, and latency
-> across a test question set. Containerized with Docker.
 
 ## License
 
